@@ -102,6 +102,106 @@ def page_bundle() -> dict[str, Any]:
     }
 
 
+def _tone_for_state(state: str) -> str:
+    if state == "齐套":
+        return "ok"
+    if state in ("缺痕", "母签缺失"):
+        return "err"
+    return "warn"
+
+
+def release_view() -> list[dict[str, Any]]:
+    """窖位页「挂签与出厂灯」只读视图。
+
+    联链：cave_rack.rack_no <- ripen_judge.rack_no -> ripen_judge.ripen_no
+          -> crate_seal.ripen_no（母签）-> split_core 母子对账。
+    关键门闩：只有「齐套」（拆痕+两张正式子签同事务齐备）才亮 ok 绿；
+    乙意向在途显 warn（意向在途·未升正）；无痕子签/缺痕显 err（缺痕·禁止出厂）。
+    racks 自己绝不凭子签行存在就刷可出厂绿——假绿的 racks 那一路在此封死。
+    """
+    from services import split_core
+
+    with connect() as conn:
+        racks = [dict(r) for r in conn.execute("SELECT * FROM cave_rack ORDER BY id").fetchall()]
+        ripenings = [dict(r) for r in conn.execute("SELECT * FROM ripen_judge").fetchall()]
+        crates = [dict(r) for r in conn.execute("SELECT * FROM crate_seal").fetchall()]
+
+    ripen_by_rack: dict[str, list[dict[str, Any]]] = {}
+    for rp in ripenings:
+        ripen_by_rack.setdefault(str(rp.get("rack_no") or ""), []).append(rp)
+    crates_by_ripen: dict[str, list[dict[str, Any]]] = {}
+    for c in crates:
+        crates_by_ripen.setdefault(str(c.get("ripen_no") or ""), []).append(c)
+
+    rep = split_core.reconcile()
+    state_by_mother = {
+        row["mother_crate_id"]: row
+        for row in rep["rows"]
+        if row.get("mother_crate_id") is not None
+    }
+
+    view: list[dict[str, Any]] = []
+    for rack in racks:
+        rack_no = str(rack.get("rack_no") or "")
+        mothers: list[dict[str, Any]] = []
+        seen: set[Any] = set()
+        for rp in ripen_by_rack.get(rack_no, []):
+            for m in crates_by_ripen.get(str(rp.get("ripen_no") or ""), []):
+                if m["id"] not in seen:
+                    seen.add(m["id"])
+                    mothers.append(m)
+
+        base = dict(rack)
+        if not mothers:
+            base.update({
+                "mother_tags": [],
+                "split_state": "无签关联",
+                "factory_green": True,
+                "badge_tone": "info",
+                "badge_text": "窖位在链·未见木箱签发",
+                "codes": [],
+            })
+            view.append(base)
+            continue
+
+        mother_tags = [m["crate_no"] for m in mothers]
+        states: list[str] = []
+        codes: list[str] = []
+        tones: list[str] = []
+        complete = True
+        for m in mothers:
+            row = state_by_mother.get(m["id"])
+            if row is None:
+                states.append("无拆分")
+                continue
+            states.append(row["state"])
+            codes.extend(row.get("codes") or [])
+            if not row.get("complete"):
+                complete = False
+            tones.append(_tone_for_state(row["state"]))
+
+        if "err" in tones:
+            tone, text = "err", "缺痕·禁止出厂"
+            green = False
+        elif "warn" in tones or not complete:
+            tone, text = "warn", "意向在途·未升正"
+            green = False
+        else:
+            tone, text = "ok", "齐套·可出厂"
+            green = True
+
+        base.update({
+            "mother_tags": mother_tags,  # 半拆/失败时窖位页仍挂母签号
+            "split_state": "/".join(dict.fromkeys(states)),
+            "factory_green": green,
+            "badge_tone": tone,
+            "badge_text": text,
+            "codes": sorted(set(codes)),
+        })
+        view.append(base)
+    return view
+
+
 def cheesecave_check_01() -> str:
     """值班核对 1：上架入窖与邻工序对照，防止同皮填槽。"""
     s = summarize()

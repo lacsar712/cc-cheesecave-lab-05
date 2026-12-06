@@ -30,6 +30,43 @@
         <button type="submit" data-write-only>提交写入</button>
       </form>
     </section>
+    <section class="card" id="split-card">
+      <div class="card-head">
+        <h2>拆签签发（洛林）</h2>
+        <a class="btn-link" href="/split_appendix.html">母子对照复核附页 →</a>
+      </div>
+      <p class="muted">一张 crate_seal 母签拆成两张子签：甲路径同事务写「子签集合＋母签拆痕」，缺痕整笔回滚、子签正式零增；乙路径先写意向快照与旁路账册（正式零改），升正后出厂改读子签集合、母签降只读归档。</p>
+      <form id="split-form" class="grid-form" data-write-only>
+        <label>母签 crate_no / id<input name="mother_ref" type="text" required placeholder="如 CRAT-08 或 12" /></label>
+        <label>子签码 1（留空自动）<input name="child_code_1" type="text" placeholder="可留空" /></label>
+        <label>子签码 2（留空自动）<input name="child_code_2" type="text" placeholder="可留空" /></label>
+        <label>拆签路径
+          <select name="path">
+            <option value="alpha">甲 · 同事务严拆（缺痕整笔回滚）</option>
+            <option value="beta">乙 · 意向快照（正式零改，待升正）</option>
+          </select>
+        </label>
+        <button type="submit" data-write-only>执行拆签</button>
+      </form>
+      <div class="row" style="margin-top:12px">
+        <span class="write-group" data-write-only>
+          <label>乙路径升正意向号<input id="promote-ref" type="text" placeholder="INT-…" /></label>
+          <button type="button" id="btn-promote" data-write-only>升正（定档）</button>
+        </span>
+        <span class="write-group">
+          <label>拆签详情 ref<input id="detail-ref" type="text" placeholder="SPLIT-/ATT-/INT-/母签号" /></label>
+          <button type="button" id="btn-split-detail">查缺痕/详情</button>
+        </span>
+        <button type="button" id="btn-split-reconcile">刷新母子对账</button>
+      </div>
+      <div class="split-progress" id="split-progress" data-state="idle" aria-live="polite">
+        <div class="split-progress-bar" id="split-progress-bar"></div>
+      </div>
+      <p id="split-progress-text" class="muted">拆签进度：未开始（只有母子对账齐套才允许 100% 绿色）</p>
+      <div id="split-verdict"></div>
+      <pre id="split-detail-out" class="mono"></pre>
+      <div id="split-reconcile-box"></div>
+    </section>
     <section class="card">
       <h2>工序汇总</h2>
       <pre id="summary-box" class="mono"></pre>

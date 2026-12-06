@@ -128,6 +128,69 @@ def handle(method: str, path: str, body: dict | None, cookies: dict, headers: di
         except PermissionError:
             return json_bytes({"error": "未登录"}, 401) + (None, None, None)
         return json_bytes(gate.board()) + (None, None, None)
+    if method == "GET" and path == "/api/gate/factory":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes({"factory": gate.factory_release()}) + (None, None, None)
+
+    # ===== cheesecave-05 拆签域路由（甲同事务 / 乙意向升正 / 详情缺痕码 / 母子对账）=====
+    from services.split_core import SplitError
+    from services import crates_svc as crates_api
+    from services import racks_svc as racks_api
+
+    def _split_write(fn, payload, key="split"):
+        u = _user()
+        if not u:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        if u.get("role") != "dispatcher":
+            return json_bytes({"error": "只读账号不可写"}, 403) + (None, None, None)
+        try:
+            return json_bytes({"ok": True, key: fn(payload or {}, u["username"])}) + (None, None, None)
+        except SplitError as e:
+            return json_bytes({"error": str(e), "code": e.code}, e.http_status) + (None, None, None)
+        except ValueError as e:
+            return json_bytes({"error": str(e)}, 400) + (None, None, None)
+
+    if method == "POST" and path == "/api/crates/split":
+        return _split_write(crates_api.split_crate, body)
+    if method == "POST" and path == "/api/crates/split/intent":
+        return _split_write(crates_api.create_split_intent, body, key="intent")
+    if method == "POST" and path == "/api/crates/split/promote":
+        return _split_write(crates_api.promote_split_intent, body)
+    if method == "POST" and path == "/api/crates/split/reject":
+        return _split_write(crates_api.reject_split_intent, body, key="result")
+
+    if method == "GET" and path == "/api/crates/split/detail":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        try:
+            detail = crates_api.split_detail(req.query.get("ref") or "")
+            return json_bytes({"detail": detail}) + (None, None, None)
+        except SplitError as e:
+            return json_bytes({"error": str(e), "code": e.code}, e.http_status) + (None, None, None)
+    if method == "GET" and path == "/api/crates/split/reconcile":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes({"reconcile": crates_api.split_reconcile()}) + (None, None, None)
+    if method == "GET" and path == "/api/crates/split/overview":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes({"overview": crates_api.split_overview(),
+                           "summary": crates_api.split_summary()}) + (None, None, None)
+    if method == "GET" and path == "/api/racks/release-view":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes({"items": racks_api.release_view()}) + (None, None, None)
 
     from services import API_MAP
     for slug, modname in API_MAP.items():

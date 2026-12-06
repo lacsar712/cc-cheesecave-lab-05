@@ -19,6 +19,14 @@
       <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>
     </section>
+    <section class="card" id="rack-split-card">
+      <div class="card-head">
+        <h2>窖位挂签 · 出厂灯（母子拆痕同源对账）</h2>
+        <button type="button" id="btn-rack-split-refresh">刷新出厂灯</button>
+      </div>
+      <p class="muted">窖位仍挂母签；只有母签拆痕与子签集合同事务齐套才亮「齐套·可出厂」绿灯。缺痕 / 子签在而痕无 → 红灯禁止出厂；乙路径意向在途 → 黄灯待升正。</p>
+      <div id="rack-split-view"><p class="muted">加载中…</p></div>
+    </section>
     <section class="card">
       <h2>本工序写入</h2>
       <form id="action-form" class="grid-form" data-write-only>

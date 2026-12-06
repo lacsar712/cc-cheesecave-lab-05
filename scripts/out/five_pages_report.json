@@ -1,0 +1,300 @@
+{
+  "script": "walk_five_pages.py",
+  "generated_at": "2026-12-06T02:41:46",
+  "base_url": "http://127.0.0.1:14100",
+  "run_id": "dfa9319b",
+  "pages": [
+    {
+      "page": "crates",
+      "html_status": 200,
+      "list_count": 5
+    },
+    {
+      "page": "racks",
+      "html_status": 200,
+      "list_count": 5,
+      "release_items": 5
+    },
+    {
+      "page": "brines",
+      "html_status": 200,
+      "list_count": 1
+    },
+    {
+      "page": "flips",
+      "html_status": 200,
+      "list_count": 1
+    },
+    {
+      "page": "milks",
+      "html_status": 200,
+      "list_count": 1
+    }
+  ],
+  "beta_demo": {
+    "rack_no": "RACK-WALK-20261206024145-dfa9319b",
+    "ripen_no": "RIP-WALK-20261206024145-dfa9319b",
+    "mother_crate_no": "CRAT-WALK-20261206024145-dfa9319b",
+    "intent_no": "INT-20261205184146-220485-2648",
+    "child_codes": [
+      "CRAT-WALK-20261206024145-dfa9319b-B1",
+      "CRAT-WALK-20261206024145-dfa9319b-B2"
+    ]
+  },
+  "checks_total": 50,
+  "checks_passed": 50,
+  "checks": [
+    {
+      "name": "洛林登录",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "未登录访问页面被拦截 302 -> /login",
+      "ok": true,
+      "detail": "status=302 location=/login"
+    },
+    {
+      "name": "crates.html 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "crates.html 含标记 拆签签发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.html 含标记 split-form",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.html 含标记 split-progress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.html 含标记 split_appendix.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.html 含标记 执行拆签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.html 含标记 btn-promote",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.html 含标记 btn-split-reconcile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.js 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "crates.js 调用 /api/crates/split",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.js 保留缺痕码/缺痕文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crates.js 进度条诚实状态机(complete 才 100)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/crates 列表",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/crates/summary 基线汇总",
+      "ok": true,
+      "detail": "status=200 keys=['title', 'total', 'by_status']"
+    },
+    {
+      "name": "GET /api/crates/split/overview 的 split_summary 含 green",
+      "ok": true,
+      "detail": "status=200 summary_keys=['title', 'service', 'mother_total', 'marks_total', 'children_total', 'formal_child_raw', 'formal_child_ok', 'orphan_formal_children', 'pending_intents', 'half_open']"
+    },
+    {
+      "name": "split_appendix.html 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "附页 html 含 齐套/reconcile 入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "split_appendix.js 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "附页 js 含 reconcile 与 齐套",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "racks.html 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "racks.html 含 rack-split-view 出厂灯卡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "racks.js 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "racks.js 接 /api/racks/release-view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/racks 列表",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/racks/release-view",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "release-view 每行含出厂灯字段",
+      "ok": true,
+      "detail": "keys=['id', 'rack_no', 'brine_no', 'shelf', 'status', 'note', 'actor', 'created_at', 'updated_at', 'mother_tags', 'split_state', 'factory_green', 'badge_tone', 'badge_text', 'codes']"
+    },
+    {
+      "name": "brines.html 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "brines.js 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "盐渍槽页面/脚本无拆分接口与徽记（盐渍槽无拆分徽）",
+      "ok": true,
+      "detail": "leaked=[]"
+    },
+    {
+      "name": "GET /api/brines 列表",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "flips.html 200 且标题为翻面巡检",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "flips.js 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/flips 列表",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "milks.html 200 且标题为鲜奶收罐",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "milks.js 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/milks 列表",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "reconcile 200 且含 counts/rows/violations",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "gate/factory 200 且含 release_units/mother_archive",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "gate/triage 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "演示母签创建",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "乙路径意向 200 且 status=意向/path=beta",
+      "ok": true,
+      "detail": "status=200 intent={'id': 2, 'intent_no': 'INT-20261205184146-220485-2648', 'split_no': 'SPLIT-20261205184146-d50ae7-7495', 'mother_crate_id': 6, 'mother_crate_no': 'CRAT-WALK-20261206024145-dfa9319b', 'child_snapshot': '[{\"seq\": 1, \"sub_crate_no\": \"CRAT-WALK-20261206024145-dfa9319b-B1\", \"box_code\": \"BOX-WALK-dfa9319b-S1\"}, {\"seq\": 2, \"sub_crate_no\": \"CRAT-WALK-20261206024145-dfa9319b-B2\", \"box_code\": \"BOX-WALK-dfa9319b-S2\"}]', 'status': '意向', 'reject_reason': None, 'actor': 'lorraine', 'created_"
+    },
+    {
+      "name": "意向阶段：对账态=意向待升正 且 half_open>=1 且 green 口径不含该母签齐套",
+      "ok": true,
+      "detail": "row=意向待升正 counts={'mothers_total': 6, 'marks_total': 3, 'children_total': 8, 'formal_children': 6, 'intents_total': 2, 'pending_intents': 1, 'attempts_total': 2, 'orphan_children': 0, 'empty_marks': 0, 'double_marks': 0, 'marks_missing_children': 0, 'half_open': 1}"
+    },
+    {
+      "name": "升正 200 且 complete=true / mark path=beta / mark_code=SPLIT_MARK_OK",
+      "ok": true,
+      "detail": "status=200 resp={'ok': True, 'split': {'id': 4, 'split_no': 'SPLIT-20261205184146-d50ae7-7495', 'path': 'beta', 'mother_crate_id': 6, 'mother_crate_no': 'CRAT-WALK-20261206024145-dfa9319b', 'mark_code': 'SPLIT_MARK_OK', 'status': '已拆', 'child_count': 2, 'intent_no': 'INT-20261205184146-220485-2648', 'reject_code': None, 'detail': '乙路径升正定档：快照子签转正式，母签降只读归档', 'actor': 'lorraine', 'created_at': '2026-12-06T02:41:46+08:00', 'updated_at': '2026-12-06T02:41:46+08:00', 'mother': {'id': 6, 'crate_no': 'C"
+    },
+    {
+      "name": "升正后：该母签 齐套 complete=true",
+      "ok": true,
+      "detail": "row=齐套 codes=[]"
+    },
+    {
+      "name": "升正后窖位灯=ok/齐套·可出厂",
+      "ok": true,
+      "detail": "rv={'id': 6, 'rack_no': 'RACK-WALK-20261206024145-dfa9319b', 'brine_no': 'BRIN-WALK-20261206024145-dfa9319b', 'shelf': 'B2', 'status': '已上架', 'note': '', 'actor': 'lorraine', 'created_at': '2026-12-06T02:41:45+08:00', 'updated_at': '2026-12-06T02:41:45+08:00', 'mother_tags': ['CRAT-WALK-20261206024145-dfa9319b'], 'split_state': '齐套', 'factory_green': True, 'badge_tone': 'ok', 'badge_text': '齐套·可出厂', 'codes': []}"
+    },
+    {
+      "name": "升正后出厂门 green 且放行单元恰含 B1/B2",
+      "ok": true,
+      "detail": "green=True units=['CRAT-LR-20261206023931-3b2ce2e9', 'CRAT-LR-20261206023947-19ec9c0f-S1', 'CRAT-LR-20261206023947-19ec9c0f-S2', 'CRAT-LR-20261206024025-1d7c56f6-S1', 'CRAT-LR-20261206024025-1d7c56f6-S2', 'CRAT-WALK-20261206024110-e1db9eaf-B1', 'CRAT-WALK-20261206024110-e1db9eaf-B2', 'CRAT-WALK-20261206024145-dfa9319b-B1', 'CRAT-WALK-20261206024145-dfa9319b-B2']"
+    },
+    {
+      "name": "observer 只读账号拆签被拒 403",
+      "ok": true,
+      "detail": "status=403 body={'error': '只读账号不可写'}"
+    },
+    {
+      "name": "observer 可看对账 200",
+      "ok": true,
+      "detail": "status=200"
+    }
+  ],
+  "failures": [],
+  "all_passed": true
+}

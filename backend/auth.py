@@ -10,17 +10,16 @@ PASS = 'cheesecave'
 def ensure_users() -> None:
     ensure_db()
     with connect() as conn:
-        n = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"]
-        if n:
-            return
-        conn.execute(
-            "INSERT INTO users(username, password, role) VALUES (?,?,?)",
-            ("dispatcher", PASS, "dispatcher"),
-        )
-        conn.execute(
-            "INSERT INTO users(username, password, role) VALUES (?,?,?)",
-            ("observer", PASS, "observer"),
-        )
+        # 洛林（lorraine）是木箱签发页的拆签操作席；与 dispatcher 同为可写角色。
+        for username, role in (
+            ("dispatcher", "dispatcher"),
+            ("observer", "observer"),
+            ("lorraine", "dispatcher"),
+        ):
+            conn.execute(
+                "INSERT OR IGNORE INTO users(username, password, role) VALUES (?,?,?)",
+                (username, PASS, role),
+            )
         conn.commit()
 
 

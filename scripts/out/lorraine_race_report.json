@@ -1,0 +1,86 @@
+{
+  "script": "lorraine_split_race.py",
+  "generated_at": "2026-12-06T02:40:25",
+  "base_url": "http://127.0.0.1:14100",
+  "run_id": "1d7c56f6",
+  "actor": "lorraine",
+  "chain": {
+    "rack_no": "RACK-LR-20261206024025-1d7c56f6",
+    "brine_no": "BRIN-LR-20261206024025-1d7c56f6",
+    "ripen_no": "RIP-LR-20261206024025-1d7c56f6",
+    "mother_crate_no": "CRAT-LR-20261206024025-1d7c56f6",
+    "mother_id": 4,
+    "box_code": "BOX-LR-20261206024025-1d7c56f6"
+  },
+  "wall_ms": 219.8,
+  "outcomes": [
+    {
+      "seat": 1,
+      "status": 200,
+      "code": null,
+      "error": null,
+      "ok": true,
+      "split_complete": true,
+      "mark_code": "SPLIT_MARK_OK",
+      "elapsed_ms": 149.5
+    },
+    {
+      "seat": 2,
+      "status": 409,
+      "code": "SPLIT_ALREADY_SPLIT",
+      "error": "母签 CRAT-LR-20261206024025-1d7c56f6 已拆签（SPLIT-20261205184025-aef78c-8945），同一母签只许一路拆成",
+      "ok": false,
+      "split_complete": null,
+      "mark_code": null,
+      "elapsed_ms": 216.6
+    }
+  ],
+  "statuses": [
+    200,
+    409
+  ],
+  "reconcile_green": true,
+  "reconcile_counts": {
+    "mothers_total": 4,
+    "marks_total": 2,
+    "children_total": 4,
+    "formal_children": 4,
+    "intents_total": 0,
+    "pending_intents": 0,
+    "attempts_total": 2,
+    "orphan_children": 0,
+    "empty_marks": 0,
+    "double_marks": 0,
+    "marks_missing_children": 0,
+    "half_open": 0
+  },
+  "rack_view": {
+    "rack_no": "RACK-LR-20261206024025-1d7c56f6",
+    "mother_tags": [
+      "CRAT-LR-20261206024025-1d7c56f6"
+    ],
+    "split_state": "齐套",
+    "factory_green": true,
+    "badge_tone": "ok",
+    "badge_text": "齐套·可出厂",
+    "codes": []
+  },
+  "factory_green": true,
+  "factory_codes": [],
+  "release_units": [
+    "CRAT-LR-20261206023931-3b2ce2e9",
+    "CRAT-LR-20261206023947-19ec9c0f-S1",
+    "CRAT-LR-20261206023947-19ec9c0f-S2",
+    "CRAT-LR-20261206024025-1d7c56f6-S1",
+    "CRAT-LR-20261206024025-1d7c56f6-S2"
+  ],
+  "conflict_attempts": [
+    {
+      "attempt_no": "ATT-20261205184025-540cc4-50f8",
+      "status": "冲突拒",
+      "reject_code": "SPLIT_ALREADY_SPLIT"
+    }
+  ],
+  "invariants_passed": true,
+  "failures": []
+}

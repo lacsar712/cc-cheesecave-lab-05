@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""联读门闩 · 奶酪成熟窖。"""
+"""联读门闩 · 奶酪成熟窖（cheesecave-05 起钉死拆签母子对账门闩）。"""
 from __future__ import annotations
 from typing import Any
 from db import connect
+from services import split_core
 
 
 def snapshot(ref: str = "") -> dict[str, Any]:
@@ -18,24 +19,41 @@ def snapshot(ref: str = "") -> dict[str, Any]:
         "crates": conn.execute("SELECT * FROM crate_seal ORDER BY id DESC LIMIT 8").fetchall(),
         }
     out = {k: [dict(r) for r in rows] for k, rows in packs.items()}
+    split_rep = split_core.reconcile()
+    factory = split_core.factory_release()
     checks = []
     for k, rows in out.items():
         ok = bool(rows)
+        detail = ("已有记录" if ok else "尚无记录") + (f" · 引用={ref}" if ref else "")
+        if k == "crates":
+            # 木箱签发页的就绪灯必须看母子拆痕对账：半拆/缺痕/无痕子签一律不亮绿
+            ok = bool(rows) and split_rep["green"] and split_rep["counts"]["half_open"] == 0
+            if ok:
+                detail += " · 拆签母子对账齐套"
+            else:
+                detail += " · 拆签对账阻断: " + ",".join(factory["codes"] or ["SPLIT_INCOMPLETE"])
         checks.append({
             "title": k,
             "ok": ok,
-            "detail": ("已有记录" if ok else "尚无记录") + (f" · 引用={ref}" if ref else ""),
+            "detail": detail,
         })
     from services.rules import rules_bundle
     return {
         "ref": ref,
         "pages": out,
         "rules": rules_bundle(),
+        "split": split_rep,
+        "factory": factory,
         "readiness": {
-            "summary_zh": "联读齐套概览（基线占位，功能题再钉门闩）",
+            "summary_zh": "联读齐套概览：八工序在册 + 拆签母子拆痕跨表对账（半拆不刷齐套）",
             "checks": checks,
         },
     }
+
+
+def factory_release() -> dict[str, Any]:
+    """出厂门：升正齐套后改读子签集合；缺痕/在途/争用异常一律红。"""
+    return split_core.factory_release()
 
 
 def triage() -> dict[str, Any]:
@@ -43,7 +61,20 @@ def triage() -> dict[str, Any]:
     snap = snapshot()
     for c in snap["readiness"]["checks"]:
         if not c["ok"]:
-            items.append({"kind": "缺册", "ref": c["title"], "text": c["detail"]})
+            items.append({"kind": "缺册/拆签阻断", "ref": c["title"], "text": c["detail"]})
+    # 拆签域缺陷进全页阻断队列（详情拒因可在木箱签发页拆签详情查缺痕码）
+    for v in snap["split"]["violations"]:
+        items.append({
+            "kind": "拆签缺痕" if v["severity"] == "err" else "拆签在途",
+            "ref": v.get("mother_crate_no") or v.get("split_no") or v.get("ref") or "crate_split",
+            "text": f"[{v['code']}] {v['detail']}",
+        })
+    pending = snap["split"]["counts"]["pending_intents"]
+    if pending:
+        items.append({
+            "kind": "拆签意向", "ref": "crate_split_intent",
+            "text": f"{pending} 张乙路径拆签意向在途：快照/旁路账册已落、正式零改，升正前不得刷齐套",
+        })
     from services.rules import all_rule_entries
     for e in all_rule_entries():
         if e.get("status") in {"草稿", "试焙", "试煮", "试凝", "试拆", "试配", "失败"}:

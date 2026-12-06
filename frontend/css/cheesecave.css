@@ -20,6 +20,26 @@ th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .chip{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px}
 .chip.ok{border-color:var(--accent);color:var(--accent)}
 .chip.warn{border-color:#d08a5a;color:#d08a5a}
+.chip.err{border-color:#b3402f;color:#b3402f;background:#b3402f14}
+.chip.info{border-color:var(--muted);color:var(--muted)}
+/* cheesecave-05 拆签进度/对账附页：只有齐套才允许绿色 100% */
+.split-progress{height:12px;border-radius:999px;background:#00000022;overflow:hidden;margin:12px 0 6px}
+.split-progress-bar{height:100%;width:0%;border-radius:999px;background:var(--accent);transition:width .25s ease,background .25s ease}
+.split-progress-bar.ok{background:#3f7a4d}
+.split-progress-bar.warn{background:#d08a5a}
+.split-progress-bar.err{background:#b3402f}
+.reject-reason{margin-top:8px;padding:8px 10px;border-radius:8px;background:#5a2a2a55;color:#ffd9d2;font-size:13px;line-height:1.5}
+.verdict-banner{padding:10px 14px;border-radius:10px;font-weight:700;margin:8px 0;font-size:14px}
+.verdict-banner.ok{background:#3f7a4d22;border:1px solid #3f7a4d;color:#2f5d3c}
+.verdict-banner.err{background:#b3402f22;border:1px solid #b3402f;color:#8c2f22}
+.count-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.count-cell{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#00000011}
+.count-cell b{display:block;font-size:1.25rem;color:var(--text)}
+.count-cell span{font-size:12px;color:var(--muted)}
+.btn-link{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:13px;font-weight:600}
+.write-group{display:inline-flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.write-group label{min-width:220px}
+.tag-mother{font-family:ui-monospace,Consolas,monospace;font-size:12px}
 .login-shell{min-height:100vh;display:grid!important;grid-template-columns:1fr!important;place-items:center}
 .login-card{width:min(420px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
 .login-card h1{margin:0 0 8px;font-size:1.55rem}

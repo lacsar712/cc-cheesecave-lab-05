@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-06T02:41:56",
+  "db_path": "/tmp/cc-cave-data/cheesecave.sqlite3",
+  "summary": {
+    "mothers_total": 6,
+    "marks_total": 4,
+    "empty_marks": 0,
+    "double_mark_mothers": 0,
+    "children_total": 8,
+    "formal_children": 8,
+    "orphan_formal_children": 0,
+    "deficient_marks": 0,
+    "intents_total": 2,
+    "pending_intents": 0,
+    "attempts_total": 2,
+    "reject_code_distribution": {
+      "SPLIT_ALREADY_SPLIT": 2
+    },
+    "ledger_total": 8,
+    "ledger_events": {
+      "ALPHA_SPLIT_OK": 2,
+      "SPLIT_REJECT_SPLIT_ALREADY_SPLIT": 2,
+      "BETA_INTENT_SINK": 2,
+      "BETA_PROMOTE": 2
+    },
+    "hard_violations": 0,
+    "warnings": 0,
+    "reconcile_green": true
+  },
+  "violations": [],
+  "warnings": [],
+  "per_mother": [
+    {
+      "mother_crate_id": 1,
+      "mother_crate_no": "CRAT-08",
+      "mother_status": "草稿",
+      "state": "无拆分",
+      "marks": 0,
+      "children": 0,
+      "formal_children": 0,
+      "orphan_formal_children": 0,
+      "intents": 0
+    },
+    {
+      "mother_crate_id": 2,
+      "mother_crate_no": "CRAT-LR-20261206023931-3b2ce2e9",
+      "mother_status": "已签发",
+      "state": "无拆分",
+      "marks": 0,
+      "children": 0,
+      "formal_children": 0,
+      "orphan_formal_children": 0,
+      "intents": 0
+    },
+    {
+      "mother_crate_id": 3,
+      "mother_crate_no": "CRAT-LR-20261206023947-19ec9c0f",
+      "mother_status": "已拆归档",
+      "state": "齐套",
+      "marks": 1,
+      "children": 2,
+      "formal_children": 2,
+      "orphan_formal_children": 0,
+      "intents": 0
+    },
+    {
+      "mother_crate_id": 4,
+      "mother_crate_no": "CRAT-LR-20261206024025-1d7c56f6",
+      "mother_status": "已拆归档",
+      "state": "齐套",
+      "marks": 1,
+      "children": 2,
+      "formal_children": 2,
+      "orphan_formal_children": 0,
+      "intents": 0
+    },
+    {
+      "mother_crate_id": 5,
+      "mother_crate_no": "CRAT-WALK-20261206024110-e1db9eaf",
+      "mother_status": "已拆归档",
+      "state": "齐套",
+      "marks": 1,
+      "children": 2,
+      "formal_children": 2,
+      "orphan_formal_children": 0,
+      "intents": 1
+    },
+    {
+      "mother_crate_id": 6,
+      "mother_crate_no": "CRAT-WALK-20261206024145-dfa9319b",
+      "mother_status": "已拆归档",
+      "state": "齐套",
+      "marks": 1,
+      "children": 2,
+      "formal_children": 2,
+      "orphan_formal_children": 0,
+      "intents": 1
+    }
+  ]
+}

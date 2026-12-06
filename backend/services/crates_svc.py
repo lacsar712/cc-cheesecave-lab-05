@@ -61,6 +61,10 @@ def update_status(item_id: int, status: str, actor: str) -> dict[str, Any]:
     old = get_item(item_id)
     if not old:
         raise ValueError("记录不存在")
+    if str(old.get("status") or "") == "已拆归档":
+        raise ValueError(
+            f"母签 {old.get('crate_no')} 已拆签归档（只读），禁止改态；出厂请改读子签集合"
+        )
     with connect() as conn:
         conn.execute(
             "UPDATE crate_seal SET status=?, updated_at=? WHERE id=?",
@@ -100,6 +104,75 @@ def page_bundle() -> dict[str, Any]:
         "note": "出窖封箱写口只服务本工序；下游可读须走 cave_gate 联读。",
         "key_field": "crate_no",
     }
+
+
+# ===== cheesecave-05 拆签写口：木箱签发页把一张 crate_seal 拆成两张子签 =====
+# 不变量集中在 services.split_core（同事务痕+子、抢拆唯一、跨表对账），
+# crates_svc 只做适配；禁止在此另写“只落子签、不落拆痕”的半修写口。
+def _split_ref(payload: dict[str, Any]) -> Any:
+    data = payload or {}
+    return data.get("crate_id") or data.get("crate_no") or data.get("ref") or data.get("mother_ref")
+
+
+def split_crate(payload: dict[str, Any], actor: str) -> dict[str, Any]:
+    from services import split_core
+    ref = _split_ref(payload)
+    if ref in (None, ""):
+        raise ValueError("缺少母签引用 crate_id/crate_no")
+    codes = (payload or {}).get("child_codes")
+    if codes is not None:
+        codes = [str(c) for c in codes]
+    return split_core.split_crate(ref, actor or "system", child_codes=codes)
+
+
+def create_split_intent(payload: dict[str, Any], actor: str) -> dict[str, Any]:
+    from services import split_core
+    ref = _split_ref(payload)
+    if ref in (None, ""):
+        raise ValueError("缺少母签引用 crate_id/crate_no")
+    codes = (payload or {}).get("child_codes")
+    if codes is not None:
+        codes = [str(c) for c in codes]
+    return split_core.create_intent(ref, actor or "system", child_codes=codes)
+
+
+def promote_split_intent(payload: dict[str, Any], actor: str) -> dict[str, Any]:
+    from services import split_core
+    data = payload or {}
+    ref = data.get("intent_no") or data.get("intent_id") or data.get("ref")
+    if ref in (None, ""):
+        raise ValueError("缺少拆签意向引用 intent_no/intent_id")
+    return split_core.promote_intent(ref, actor or "system")
+
+
+def reject_split_intent(payload: dict[str, Any], actor: str) -> dict[str, Any]:
+    from services import split_core
+    data = payload or {}
+    ref = data.get("intent_no") or data.get("intent_id") or data.get("ref")
+    if ref in (None, ""):
+        raise ValueError("缺少拆签意向引用 intent_no/intent_id")
+    return split_core.reject_intent(ref, actor or "system", str(data.get("reason") or ""))
+
+
+def split_detail(ref: str) -> dict[str, Any]:
+    from services import split_core
+    return split_core.get_detail(ref)
+
+
+def split_reconcile() -> dict[str, Any]:
+    from services import split_core
+    return split_core.reconcile()
+
+
+def split_overview() -> dict[str, Any]:
+    from services import split_core
+    return split_core.list_overview()
+
+
+def split_summary() -> dict[str, Any]:
+    """crates_svc 侧拆签健康灯：挂不上有效拆痕的正式子签不计正式、不亮绿。"""
+    from services import split_core
+    return split_core.split_summary()
 
 
 def cheesecave_check_01() -> str:
